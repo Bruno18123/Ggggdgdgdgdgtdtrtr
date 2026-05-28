@@ -1,0 +1,25 @@
+name: Windows Cloud PC - RustDesk
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Download RustDesk
+        run: |
+          Invoke-WebRequest `
+          -Uri "https://github.com/rustdesk/rustdesk/releases/download/1.4.1/rustdesk-1.4.1-x86_64.exe" `
+          -OutFile "rustdesk.exe"
+
+      - name: Start RustDesk
+        run: |
+          Start-Process rustdesk.exe
+
+      - name: Keep Runner Alive
+        run: |
+          Write-Host "PC Virtual Online"
+          Start-Sleep -Seconds 21600
